@@ -10,12 +10,14 @@ import sys
 import jsonschema
 import yaml
 
-root = pathlib.Path(__file__).resolve().parent.parent
+here = pathlib.Path(__file__).resolve().parent.parent
+# An optional argument names another extension directory (scripts/test.sh uses it).
+root = pathlib.Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else here
 errors = []
 
 
 def load_schema(name):
-    return json.loads((root / "schemas" / name).read_text())
+    return json.loads((here / "schemas" / name).read_text())
 
 
 def check(doc, schema, label):

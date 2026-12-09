@@ -26,6 +26,10 @@ report what it changed.
   read-only access, create the key with only the Read permission. There is no cheap check of a
   key on that host, so Lid doesn't test it when you save it.
 
+**Unverified:** `read_only` with an OAuth credential. The OAuth token is issued for the resource
+`https://mcp.linear.app/mcp`, and Linear may refuse it on `/mcp/readonly`. This is checked on a
+preview with a real workspace before release. An API key is not affected.
+
 The agent can do anything the credential can, so prefer `read_only` when the task only reads.
 
 ## How it is laid out
@@ -37,7 +41,7 @@ See [`AGENTS.md`](AGENTS.md). The format is specified in
 
 CI validates the manifests against the JSON Schemas vendored in `schemas/` (copies from the
 private lid-profiles; see [`schemas/README.md`](schemas/README.md)). Locally:
-`pip install jsonschema pyyaml` and `python3 -I scripts/validate.py`. The check is lighter
+`pip install jsonschema pyyaml` and `python3 -I scripts/validate.py`; `scripts/test.sh` runs negative tests of those checks and `scripts/lint.sh` runs shellcheck on the scripts. The check is lighter
 than lid-profiles' build: it also checks that `credential` names a slot and that each `when`
 names an attachment parameter and one of its values, but not templates, credential rules or size
 limits.
