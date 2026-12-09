@@ -1,0 +1,57 @@
+name: linear
+title: Linear
+description: >-
+  Linear's remote MCP server for the agent: find, create and update issues, projects and
+  comments in your Linear workspace. Sign in with OAuth, or use a Linear API key. Can be set
+  to read-only.
+min_size: null
+instructions: |
+  Linear's tools are available as an MCP server. They find, read, create and update Linear
+  objects: issues, projects, comments and so on. Look an object up before you change it, and
+  work on the one the task names rather than guessing from a title. Before you create an
+  issue, search for an existing one so you don't file a duplicate. Don't change or delete
+  anything the task did not ask you to, and say what you changed (with its identifier, such as
+  ENG-123) when you report back. If a tool is refused or reports that Linear needs to be
+  connected again, don't retry in a loop: tell the user, who can sign in to Linear again from
+  the Credentials page of the web app.
+  When the integration is read-only, the server offers read tools only: you can look things
+  up but not create or change them. Don't try to work around that; say what you would have
+  changed.
+parameters:
+  - name: access
+    title: Access
+    description: >-
+      Full lets the agent create and update Linear objects. Read only gives it the read tools
+      only (Linear's /mcp/readonly endpoint).
+    scope: attachment
+    kind: enum
+    values: [full, read_only]
+    default: full
+credentials:
+  - name: linear
+    title: Linear
+    description: >-
+      Sign in to Linear with OAuth, or give a Linear API key (Settings, Security & access, API
+      keys). A key acts as you: for read-only access, create it with only the Read permission.
+    accepts:
+      - type: mcp-oauth
+        rules:
+          hosts: [mcp.linear.app]
+      - type: static-secret
+        rules:
+          hosts: [mcp.linear.app]
+          placements:
+            - {in: header, name: authorization, format: "Bearer {secret}"}
+mcp:
+  - name: linear
+    title: Linear
+    transport: http
+    url: "https://mcp.linear.app/mcp"
+    credential: linear
+    when: {param: access, equals: full}
+  - name: linearro
+    title: Linear (read only)
+    transport: http
+    url: "https://mcp.linear.app/mcp/readonly"
+    credential: linear
+    when: {param: access, equals: read_only}

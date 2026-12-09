@@ -1,0 +1,9 @@
+format: 1
+name: linear
+title: Linear
+description: >-
+  Gives the agent Linear's remote MCP server: sign in to Linear with OAuth (or give it a Linear
+  API key), and the agent can find, create and update issues, projects and comments. It can be
+  limited to read-only.
+integrations:
+  - integrations/linear.yaml
