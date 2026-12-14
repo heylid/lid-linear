@@ -43,13 +43,13 @@ credentials:
           placements:
             - {in: header, name: authorization, format: "Bearer {secret}"}
 mcp:
-  - name: linear
+  - name: mcp
     title: Linear
     transport: http
     url: "https://mcp.linear.app/mcp"
     credential: linear
     when: {param: access, equals: full}
-  - name: linearro
+  - name: readonly
     title: Linear (read only)
     transport: http
     url: "https://mcp.linear.app/mcp/readonly"

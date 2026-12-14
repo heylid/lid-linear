@@ -22,10 +22,10 @@ case_() {
 
 case_ missing-slot '0,/credential: linear/s//credential: nope/' "which is not a slot"
 case_ auth-header '0,/credential: linear/s//credential: linear\n    headers: {Authorization: "Bearer x"}/' "sets Authorization and a credential"
-case_ duplicate-name 's/name: linearro/name: linear/' "duplicate mcp names"
+case_ duplicate-name 's/name: readonly/name: mcp/' "duplicate mcp names"
 case_ when-unknown-param 's/param: access, equals: read_only/param: nope, equals: read_only/' "unknown parameter nope"
 case_ when-bad-value 's/equals: read_only/equals: write_only/' "is not a value of access"
 case_ when-not-attachment '0,/scope: attachment/s//scope: instance/' "is not an attachment parameter"
-case_ bad-name 's/name: linearro/name: Linear-RO/' "mcp"
+case_ bad-name 's/name: readonly/name: Read-Only/' "mcp"
 
 echo "validate tests passed"
