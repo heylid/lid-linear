@@ -14,7 +14,7 @@ python3 -I scripts/validate.py > /dev/null || fail "the extension itself is inva
 case_() {
   local d="$tmp/$1"
   mkdir -p "$d/integrations"
-  cp lid-extension.yaml "$d/"
+  cp lid-extension.yaml setup.md "$d/"
   sed -E "$2" integrations/linear.yaml > "$d/integrations/linear.yaml"
   if python3 -I scripts/validate.py "$d" > /dev/null 2> "$tmp/err"; then fail "$1: passed"; fi
   grep -qF -- "$3" "$tmp/err" || { cat "$tmp/err" >&2; fail "$1: expected '$3'"; }
@@ -29,3 +29,5 @@ case_ when-not-attachment '0,/scope: attachment/s//scope: instance/' "is not an 
 case_ bad-name 's/name: readonly/name: Read-Only/' "mcp"
 
 echo "validate tests passed"
+
+scripts/test-setup-guide.sh

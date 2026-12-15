@@ -32,6 +32,18 @@ preview with a real workspace before release. An API key is not affected.
 
 The agent can do anything the credential can, so prefer `read_only` when the task only reads.
 
+## The setup guide
+
+`setup.md` is the extension's setup guide, named by `setup: setup.md` in `lid-extension.yaml`. Lid
+serves it to the person connecting Linear and to Lid's setup agent, which reads it before telling
+the user what to create. It covers where to create the credential, the exact permissions and
+why, what to enter for each setting, and a Failures table that maps an error to its fix. It says when to prefer OAuth or an API key, where a key is created and which
+permission to give it, and what `access: read_only` changes.
+It is Markdown, at most 16 KiB, with no templates (`{{ ... }}`), and it must keep a `## Failures`
+section. Every step is checked against the provider's current documentation, which the guide
+links; the provider's wording may change, so update the guide when it does.
+`scripts/test-setup-guide.sh` tests these checks, and the validator runs them.
+
 ## How it is laid out
 
 See [`AGENTS.md`](AGENTS.md). The format is specified in

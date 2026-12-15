@@ -5,5 +5,6 @@
 repository's CI cannot read a private one. `scripts/vendor-schemas.sh` re-copies them from a
 ref (`LID_PROFILES_REF`, default `main`).
 
-Copied from: heylid/lid-profiles at a62cf7517a3a7d368caacc5e4ef9699799566e53
-(`main`, after epic heylid/lid-system-docs#109).
+Copied from: heylid/lid-profiles at 17265326901f83118e3b130cbf7bc499cae9cbe4
+(branch `epic-139-onboarding`, epic heylid/lid-system-docs#139: `main` plus the `setup` key of
+`extension.json`). Re-vendor from `main` once that branch has merged.
