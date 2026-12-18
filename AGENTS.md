@@ -11,6 +11,9 @@ manifest format is `docs/extensions.md` there, and the work that made this exten
 - `integrations/linear.yaml`: the `linear` integration: the `access` attachment parameter, the
   `linear` credential slot (`mcp-oauth` or `static-secret`), two `mcp` entries chosen by
   `access`, and the agent's instructions.
+- `setup.md`: the setup guide, named by `setup:` in `lid-extension.yaml` (at most 16 KiB, no
+  templates, a `## Failures` section). Check its steps against Linear's current docs when you
+  change it; `scripts/validate.py` checks its shape.
 - `schemas/`: vendored JSON Schemas of lid-profiles (see `schemas/README.md`).
 - `scripts/validate.py`: what CI runs. `scripts/vendor-schemas.sh` re-vendors the schemas.
 
